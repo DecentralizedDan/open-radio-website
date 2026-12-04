@@ -1,0 +1,136 @@
+---
+import ExternalLink from '../../components/ExternalLink.astro';
+import PageLayout from '../../layouts/PageLayout.astro';
+---
+
+<PageLayout
+  title="Accessibility"
+  description="How Free Ham Radio Curriculum compares to WCAG 2.2 Level AA, and what still fails."
+>
+  <h1>Accessibility</h1>
+  <p>
+    This site aims to conform fully to{' '}
+    <ExternalLink href="https://www.w3.org/TR/WCAG22/">WCAG 2.2 Level AA</ExternalLink>. I checked
+    the rendered pages on 4 December 2026. The header overflow from that check is fixed. This note
+    is the record. A screen reader pass is still open, so this is not a conformance claim.
+  </p>
+
+  <h2>Scope of this analysis</h2>
+  <p>
+    I looked at the HTML pages and the parts they share: the menu, skip link, draft notice, footer,
+    and license block. Workshop pages use one template, so I used Ham for Emergencies 101 as the
+    stand-in for that template, plus the home page.
+  </p>
+  <p>
+    I did not review the downloadable PDFs, ODTs, or slide decks. Those files need a separate pass.
+  </p>
+
+  <h2>How I checked</h2>
+  <ul>
+    <li>Read the page source and the shared styles.</li>
+    <li>Measured text contrast for the theme colors against WCAG’s 4.5:1 ratio for normal text.</li>
+    <li>
+      Opened the pages in a browser, including a 320 CSS pixel width (the reflow test) and a 640 CSS
+      pixel width (200% zoom on a 1280-wide window).
+    </li>
+    <li>Moved focus with the keyboard and read the accessibility tree for the draft notice.</li>
+    <li>
+      Applied the WCAG text-spacing settings (line height 1.5, letter spacing 0.12em, word spacing
+      0.16em, paragraph spacing 2em) and looked for clipped text.
+    </li>
+  </ul>
+  <p>
+    I did not run a full screen reader pass. Where a criterion depends on that, I say so below.
+  </p>
+
+  <h2>Gaps that are not clear failures</h2>
+  <ul>
+    <li>
+      Several text colors pass 4.5:1 by a slim margin. Muted gray (<code>#64748b</code>) on the page
+      background is 4.55:1. Orange links (<code>#c94518</code>) on white are 4.83:1. The orange
+      label on the cream cheat-sheet card is 4.52:1. A small color shift would put them under the
+      line.
+    </li>
+    <li>
+      Layout lines stay light: the header, footer, section boxes, promo blocks, material cards, and
+      cards that are not links. Those edges are about 1.2:1. The text is what identifies them
+      (1.4.11).
+    </li>
+  </ul>
+
+  <h2>Where the site conforms</h2>
+  <p>These are the checks that passed on the pages and states I tested.</p>
+  <ul>
+    <li>
+      <strong>Language and titles.</strong> Pages are marked <code>lang="en"</code>. The homepage
+      title is the site name. Every other page is “page — site name.” The skip link targets the main
+      content (2.4.1, 2.4.2, 3.1.1).
+    </li>
+    <li>
+      <strong>Structure.</strong> Headings follow a sensible order. Lists are lists. The menu,
+      footer, breadcrumbs, and draft notice have accessible names (1.3.1, 2.4.6, 4.1.2).
+    </li>
+    <li>
+      <strong>Text contrast.</strong> The theme pairs I measured all meet 4.5:1 for normal text
+      (1.4.3). The focus indicator’s dark outline is about 18:1 against the page, which clears the
+      3:1 non-text requirement. The yellow halo alone does not (1.4.11).
+    </li>
+    <li>
+      <strong>Keyboard and the draft notice.</strong> Zoom is not blocked. I found no keyboard trap.
+      The draft notice is a dialog with a name and description. Focus moves to “Continue to
+      preview.” Escape closes it, and the rest of the page is marked inert while it is open (2.1.1,
+      2.1.2, 1.4.4’s zoom setting).
+    </li>
+    <li>
+      <strong>Target size, on the samples I measured.</strong> Menu items, footer links, buttons, and
+      copy buttons are at least 44 CSS pixels in one dimension and at least 24 in the other. Inline
+      links, including breadcrumbs, use the spacing or inline exception in 2.5.8.
+    </li>
+    <li>
+      <strong>Text spacing.</strong> With WCAG’s spacing overrides applied, the only clipped node was
+      the hidden “opens in new tab” text, which is meant to be hidden (1.4.12).
+    </li>
+    <li>
+      <strong>Motion, flashes, and input.</strong> Card motion is turned off when the system asks for
+      reduced motion. Nothing flashes. There is no drag-only action, no sign-in, and no form that
+      asks for the same information twice (2.2.2, 2.3.1, 2.5.7, 3.3.7, 3.3.8).
+    </li>
+    <li>
+      <strong>Consistent help.</strong> Contact stays in the footer, in the same order, on every page
+      (3.2.6).
+    </li>
+    <li>
+      <strong>More than one way to find a page.</strong> The footer links to an HTML sitemap, and
+      related pages link to each other. This page is on that sitemap (2.4.5).
+    </li>
+    <li>
+      <strong>Reflow, resize, and visible focus.</strong> Below 960 CSS pixels the site name sits on
+      its own row and the menu wraps beneath it. Rechecked at 320 and 640 CSS pixels: every menu
+      item is on screen, nothing overlaps, and the page does not scroll sideways. At 960 CSS pixels
+      and wider, the name and menu share one row. Home can take keyboard focus while it is visible
+      (1.4.4, 1.4.10, 2.4.7).
+    </li>
+    <li>
+      <strong>Control edges.</strong> Secondary buttons, linked cards, jump links, and the copy button
+      use the muted slate (<code>#64748b</code>) for their border. That is about 4.5:1 on the page
+      background and about 4.8:1 on white (1.4.11).
+    </li>
+    <li>
+      <strong>Copy status.</strong> The copy button shows a check when the copy works, and keeps the
+      copy icon with a darker border when it does not. A status message announces “Copied to
+      clipboard.” or “Could not copy. Select the text and copy it yourself.” (4.1.3).
+    </li>
+  </ul>
+
+  <h2>What I have not tested</h2>
+  <ul>
+    <li>A full pass with a screen reader on every page.</li>
+    <li>The draft notice again at 320 CSS pixels, after I had dismissed it.</li>
+    <li>Every workshop page by hand. They share one template.</li>
+    <li>PDFs, ODTs, and slide decks offered as downloads.</li>
+    <li>
+      Focus Not Obscured (2.4.11) after the taller narrow header. Scroll padding was increased to
+      match that height. I have not repeated the focus walk since the change.
+    </li>
+  </ul>
+</PageLayout>

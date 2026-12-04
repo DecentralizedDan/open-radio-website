@@ -12,7 +12,7 @@ const { units } = Astro.props;
   {
     units.map((unit) => (
       <li>
-        <a href={unitPath(unit)}>
+        <a href={unitPath(unit)} aria-label={unit.title}>
           <div>
             <h3>{unit.title}</h3>
             <p>{unit.description}</p>

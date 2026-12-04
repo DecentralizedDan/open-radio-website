@@ -6,45 +6,98 @@ interface Props {
 const { targetId } = Astro.props;
 ---
 
-<button
-  type="button"
-  class="copy-btn"
-  title="Copy to clipboard"
-  aria-label="Copy to clipboard"
-  data-copy-target={targetId}
->
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="18"
-    height="18"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    aria-hidden="true"
+<span class="copy-control">
+  <button
+    type="button"
+    class="copy-btn"
+    title="Copy to clipboard"
+    aria-label="Copy to clipboard"
+    data-copy-target={targetId}
   >
-    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-  </svg>
-</button>
+    <svg
+      class="copy-icon"
+      xmlns="http://www.w3.org/2000/svg"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+    </svg>
+    <svg
+      class="copy-check"
+      xmlns="http://www.w3.org/2000/svg"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M20 6 9 17 4 12"></path>
+    </svg>
+  </button>
+  <span class="visually-hidden" role="status"></span>
+</span>
 
 <script>
+  const copyLabel = 'Copy to clipboard';
+  const copiedMessage = 'Copied to clipboard.';
+  const failedMessage = 'Could not copy. Select the text and copy it yourself.';
+  const resetMs = 2500;
+  const timers = new WeakMap<HTMLButtonElement, number>();
+
+  function announce(button: HTMLButtonElement, message: string, ok: boolean) {
+    const status = button.parentElement?.querySelector('[role="status"]');
+    button.classList.toggle('is-copied', ok);
+    button.classList.toggle('is-error', !ok);
+    button.setAttribute('aria-label', ok ? 'Copied to clipboard' : 'Could not copy');
+    button.title = ok ? 'Copied' : 'Could not copy';
+
+    if (status) {
+      status.textContent = '';
+      requestAnimationFrame(() => {
+        status.textContent = message;
+      });
+    }
+
+    const previous = timers.get(button);
+    if (previous) window.clearTimeout(previous);
+    timers.set(
+      button,
+      window.setTimeout(() => {
+        button.classList.remove('is-copied', 'is-error');
+        button.setAttribute('aria-label', copyLabel);
+        button.title = copyLabel;
+      }, resetMs),
+    );
+  }
+
   document.addEventListener('click', async (event) => {
     const button = (event.target as Element | null)?.closest<HTMLButtonElement>('.copy-btn');
     if (!button) return;
 
     const targetId = button.dataset.copyTarget;
-    if (!targetId) return;
-
-    const source = document.getElementById(targetId);
-    if (!source) return;
+    const source = targetId ? document.getElementById(targetId) : null;
+    if (!source) {
+      announce(button, failedMessage, false);
+      return;
+    }
 
     try {
       await navigator.clipboard.writeText(source.textContent?.trim() ?? '');
+      announce(button, copiedMessage, true);
     } catch {
-      // Clipboard access can fail outside secure contexts or without permission.
+      announce(button, failedMessage, false);
     }
   });
 </script>

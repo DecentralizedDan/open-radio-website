@@ -1,0 +1,98 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import {
+  activities,
+  cheatSheets,
+  digitalTrack,
+  phoneTrack,
+  unitPath,
+} from '../../data/curriculum';
+import { url } from '../../lib/paths';
+---
+
+<PageLayout
+  title="Sitemap"
+  description="Every page on Free Ham Radio Curriculum."
+>
+  <h1>Sitemap</h1>
+  <p>Every page on this site.</p>
+
+  <h2>Start</h2>
+  <ul class="sitemap-list">
+    <li><a href={url('/')}>Home</a></li>
+    <li><a href={url('/start/for-trainers/')}>For trainers</a></li>
+    <li><a href={url('/start/for-learners/')}>For learners</a></li>
+  </ul>
+
+  <h2>Curriculum</h2>
+  <ul class="sitemap-list">
+    <li>
+      <a href={url('/curriculum/')}>Curriculum</a>
+      <ul class="sitemap-list">
+        <li>
+          <a href={url('/curriculum/phone/')}>Phone track</a>
+          <ul class="sitemap-list">
+            {
+              phoneTrack.map((unit) => (
+                <li>
+                  <a href={unitPath(unit)}>{unit.title}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </li>
+        <li>
+          <a href={url('/curriculum/digital/')}>Digital track</a>
+          <ul class="sitemap-list">
+            {
+              digitalTrack.map((unit) => (
+                <li>
+                  <a href={unitPath(unit)}>{unit.title}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </li>
+        <li>
+          <a href={url('/curriculum/activities/')}>Activities</a>
+          <ul class="sitemap-list">
+            {
+              activities.map((unit) => (
+                <li>
+                  <a href={unitPath(unit)}>{unit.title}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2>Cheat sheets</h2>
+  <ul class="sitemap-list">
+    <li>
+      <a href={url('/reference/cheat-sheets/')}>All cheat sheets</a>
+      <ul class="sitemap-list">
+        {
+          cheatSheets.map((sheet) => (
+            <li>
+              <a href={url(`/reference/cheat-sheets/${sheet.slug}/`)}>{sheet.title}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </li>
+  </ul>
+
+  <h2>Also on this site</h2>
+  <ul class="sitemap-list">
+    <li><a href={url('/downloads/')}>Downloads</a></li>
+    <li><a href={url('/about/')}>About</a></li>
+    <li><a href={url('/about/#contact')}>Contact</a></li>
+    <li><a href={url('/links/')}>Links</a></li>
+    <li><a href={url('/license/')}>License</a></li>
+    <li><a href={url('/accessibility/')}>Accessibility</a></li>
+    <li><a href={url('/sitemap/')}>Sitemap</a></li>
+  </ul>
+</PageLayout>

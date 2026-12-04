@@ -8,7 +8,7 @@ interface Props {
 const { unit } = Astro.props;
 ---
 
-<a class="card" href={unitPath(unit)}>
+<a class="card" href={unitPath(unit)} aria-label={unit.title}>
   <div class="unit-meta" style="margin-bottom: 0.5rem;">
     <span class="badge">{unit.type}</span>
     <span class="badge">{licenseLabel(unit.license)}</span>

@@ -42,7 +42,7 @@ import { url } from '../../../lib/paths';
             )}
           </div>
         ) : (
-          <a class="card" href={url(`/reference/cheat-sheets/${sheet.slug}/`)}>
+          <a class="card" href={url(`/reference/cheat-sheets/${sheet.slug}/`)} aria-label={sheet.title}>
             <h3>{sheet.title}</h3>
             <p>{sheet.description}</p>
             <span class="badge badge-coming" style="margin-top: 0.75rem;">Coming soon</span>
