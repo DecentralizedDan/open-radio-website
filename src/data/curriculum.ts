@@ -119,7 +119,7 @@ No radio knowledge is needed or expected. Total beginners are welcome to this wo
     duration: '90 min',
     featured: true,
     ready: false,
-    cheatSheets: ['radio-etiquette'],
+    cheatSheets: [],
     overview: {
       learnerOutcomes: [
         'Understand how Ham is well-suited for emergency communications',
