@@ -336,6 +336,7 @@ export const cheatSheets: CheatSheet[] = [
     slug: 'hf-phone',
     title: 'HF Phone',
     description: 'HF voice operating essentials.',
+    ready: true,
   },
   {
     slug: 'hf-digital',
