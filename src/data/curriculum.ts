@@ -116,15 +116,15 @@ No radio knowledge is needed or expected. Total beginners are welcome to this wo
     license: 'none',
     description:
       'How Ham radio can help you and your community during a disaster.',
-    duration: '60–90 min',
+    duration: '90 min',
     featured: true,
     ready: false,
     cheatSheets: ['radio-etiquette'],
     overview: {
       learnerOutcomes: [
         'Understand how Ham is well-suited for emergency communications',
-        'Understand the difference between Ham and GMRS',
         'Understand the basics of HF propagation',
+        'Understand how to get licensed',
       ],
       groupSize: '5-95',
       setting: 'Indoor',

@@ -20,6 +20,11 @@ interface Props {
 const { unit } = Astro.props;
 const { prev, next } = getAdjacentUnits(unit);
 const trackHref = url(`/curriculum/${unit.track}/`);
+const showMaterials =
+  unit.ready ||
+  (['slides', 'handout', 'trainer-guide'] as const).some((material) =>
+    workshopMaterialHasDownloads(unit.slug, material),
+  );
 ---
 
 <PageLayout title={unit.title} description={unit.description} current="curriculum">
@@ -110,7 +115,7 @@ const trackHref = url(`/curriculum/${unit.track}/`);
   <section id="materials" class="unit-section">
     <h2>Materials</h2>
     {
-      unit.ready ? (
+      showMaterials ? (
         <div class="materials-grid">
           <div class="material-card">
             <h3>Slides</h3>
