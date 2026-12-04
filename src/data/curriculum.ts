@@ -105,8 +105,52 @@ No radio knowledge is needed or expected. Total beginners are welcome to this wo
     type: 'workshop',
     license: 'none',
     description: 'GMRS overview with a gentle focus on limitations vs. Ham radio.',
-    duration: '60–90 min',
+    duration: '90 min',
     cheatSheets: ['gmrs'],
+  },
+  {
+    slug: 'ham-for-emergencies-101',
+    title: 'Ham for Emergencies 101',
+    track: 'phone',
+    type: 'workshop',
+    license: 'none',
+    description:
+      'How Ham radio can help you and your community during a disaster.',
+    duration: '60–90 min',
+    featured: true,
+    ready: false,
+    cheatSheets: ['radio-etiquette'],
+    overview: {
+      learnerOutcomes: [
+        'Understand how Ham is well-suited for emergency communications',
+        'Understand the difference between Ham and GMRS',
+        'Understand the basics of HF propagation',
+      ],
+      groupSize: '5-95',
+      setting: 'Indoor',
+      equipment: 'Projector, sample HT to show learners',
+    },
+    promo: {
+      long: `Ham radio is uniquely suited to emergency communications. Come learn how it\'s been used after recent disasters, and how you can use it to communicate with friends and family when phone, internet, and even power go out!
+
+We'll cover how Ham radio is different than other comms technologies, the Ham infrastructure you can take advantage of, how to get licensed, and more.
+
+No radio knowledge or equipment is needed or expected. Total beginners are welcome to this workshop. 90 minutes total, including Q&A at the end.`,
+      medium:
+        "Learn how Ham radio can help you, your family, and your community during a disaster in this fun and engaging workshop! We'll cover Ham's strengths, how it's been used in recent disasters, and how to get licensed — all in 90 minutes. No radio knowledge or equipment required!",
+      short:
+        'This workshop covers how radio can help you and your people in a disaster in 90 minutes. No experience or equipment needed. See you there!',
+    },
+    runChecklist: {
+      prepItems: [
+        'Skim trainer guide and slide notes',
+        'Test projector and slides',
+        'Print handouts (one per learner)',
+        'Optional: bring an HT (FRS, GMRS or Ham) for show-and-tell',
+      ],
+      successCriteria:
+        'Learners can explain how they could incorporate radio into their emergency planning.',
+    },
   },
   {
     slug: 'ham-101',
