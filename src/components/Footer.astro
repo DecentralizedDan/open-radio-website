@@ -1,18 +1,131 @@
 ---
-import { site } from '../data/curriculum';
+import SiteLicense from './SiteLicense.astro';
+import {
+  activities,
+  cheatSheets,
+  digitalTrack,
+  phoneTrack,
+  site,
+  unitPath,
+} from '../data/curriculum';
 import { url } from '../lib/paths';
+
+interface Props {
+  accessibilityCommitment?: boolean;
+}
+
+const { accessibilityCommitment = false } = Astro.props;
+
+const curriculumTracks = [
+  { href: '/curriculum/phone/', label: 'Phone', units: phoneTrack },
+  { href: '/curriculum/digital/', label: 'Digital', units: digitalTrack },
+];
+
+const siteLinks = [
+  { href: '/about/', label: 'About' },
+  { href: '/about/#contact', label: 'Contact' },
+  { href: '/links/', label: 'Links' },
+  { href: '/downloads/', label: 'Downloads' },
+  { href: '/license/', label: 'License' },
+  { href: '/accessibility/', label: 'Accessibility' },
+  { href: '/sitemap/', label: 'Sitemap' },
+];
 ---
 
 <footer class="site-footer">
-  <div class="container footer-grid">
-    <p class="footer-tagline">
-      <strong>{site.name}</strong> — An independent open curriculum project.
-    </p>
-    <nav class="footer-links" aria-label="Footer">
-      <a href={url('/about/')}>About</a>
-      <a href={url('/about/#contact')}>Contact</a>
-      <a href={url('/links/')}>Links</a>
-      <a href={url('/sitemap/')}>Sitemap</a>
-    </nav>
+  <div class="container">
+    <div class="footer-columns">
+      <div class="footer-col footer-col-stack">
+        <section class="footer-about" aria-labelledby="footer-about-heading">
+          <h2 id="footer-about-heading">About</h2>
+          <p>
+            <strong>{site.name}</strong> — A project to bring new people into Ham radio at scale.
+          </p>
+        </section>
+
+        <nav aria-labelledby="footer-home-heading">
+          <h2 id="footer-home-heading">
+            <a href={url('/')}>Home</a>
+          </h2>
+        </nav>
+
+        <nav aria-labelledby="footer-start-heading">
+          <h2 id="footer-start-heading">
+            <a href={url('/start/for-trainers/')}>Start</a>
+          </h2>
+          <ul>
+            <li><a href={url('/start/for-trainers/')}>For trainers</a></li>
+            <li><a href={url('/start/for-trainers/#for-learners')}>For learners</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <nav class="footer-col" aria-labelledby="footer-curriculum-heading">
+        <h2 id="footer-curriculum-heading">
+          <a href={url('/curriculum/')}>Curriculum</a>
+        </h2>
+        {
+          curriculumTracks.map((track) => (
+            <>
+              <h3>
+                <a href={url(track.href)}>{track.label}</a>
+              </h3>
+              <ul>
+                {track.units.map((unit) => (
+                  <li>
+                    <a href={unitPath(unit)}>{unit.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ))
+        }
+      </nav>
+
+      <div class="footer-col footer-col-stack">
+        <nav aria-labelledby="footer-activities-heading">
+          <h2 id="footer-activities-heading">
+            <a href={url('/curriculum/activities/')}>Activities</a>
+          </h2>
+          <ul>
+            {
+              activities.map((unit) => (
+                <li>
+                  <a href={unitPath(unit)}>{unit.title}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-reference-heading">
+          <h2 id="footer-reference-heading">
+            <a href={url('/reference/cheat-sheets/')}>Reference</a>
+          </h2>
+          <ul>
+            {
+              cheatSheets.map((sheet) => (
+                <li>
+                  <a href={url(`/reference/cheat-sheets/${sheet.slug}/`)}>{sheet.title}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+
+      <nav class="footer-col" aria-labelledby="footer-site-heading">
+        <h2 id="footer-site-heading">Site</h2>
+        <ul>
+          {
+            siteLinks.map((link) => (
+              <li>
+                <a href={url(link.href)}>{link.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+    <SiteLicense accessibilityCommitment={accessibilityCommitment} />
   </div>
 </footer>

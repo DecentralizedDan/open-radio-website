@@ -1,6 +1,7 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ExternalLink from '../../components/ExternalLink.astro';
 import { url } from '../../lib/paths';
 ---
 
@@ -67,16 +68,56 @@ import { url } from '../../lib/paths';
   </div>
 
   <h2>FAQ</h2>
-  <h3>Do I need to be an ARRL instructor?</h3>
-  <p>No. Any experienced Ham who can follow the trainer guide can lead these sessions.</p>
-  <h3>Can I run just one workshop?</h3>
-  <p>Yes. Especially the first four phone workshops and first two digital workshops — no license required.</p>
+  <h3>Do I need any particular qualifications to use this curriculum?</h3>
+  <p>No. Any experienced Ham who can follow the trainer guide can lead these sessions. You don't need to be affiliated with ARRL or any other organization.</p>
+  <h3>Can I run just one workshop to see how it goes?</h3>
+  <p>Yes! Especially the first four phone workshops and first two digital workshops, as no license is required. The acivities are also a great way to get started.</p>
   <h3>Can I change the slides?</h3>
-  <p>Materials are CC BY-SA. Adapt for your community; credit the source.</p>
+  <p>
+    Yes. You can change the slides to suit your group. The materials are published under{' '}
+    <ExternalLink href="https://creativecommons.org/licenses/by-sa/4.0/">
+      Creative Commons Attribution-ShareAlike 4.0
+    </ExternalLink>, a license that lets anyone copy and revise them for any purpose, including a
+    workshop people pay to attend. Credit Free Ham Radio Curriculum, and say what you changed. If
+    you share your revised slides, publish them under that same license, or a compatible one.
+  </p>
 
   <p style="margin-top: 2rem;">
     <a class="btn btn-primary" href={url('/curriculum/')}>Browse curriculum</a>
     {' '}
     <a class="btn btn-secondary" href={url('/downloads/')}>Downloads</a>
   </p>
+
+  <section aria-labelledby="for-learners">
+    <h2 id="for-learners">For learners</h2>
+    <p>
+      Free Ham Radio Curriculum materials are used in <strong>local classes and club events</strong> — not as a
+      self-paced online course. If you found this site, a trainer in your community may be planning
+      a workshop, or you are curious what is available.
+    </p>
+
+    <h3>What you might learn</h3>
+    <ul>
+      <li><a href={url('/curriculum/phone/emergency-radio-101/')}>Emergency Radio 101</a> — why radio matters when everything else fails</li>
+      <li><a href={url('/curriculum/phone/ham-101/')}>Ham 101</a> — introduction to amateur radio and licensing</li>
+      <li><a href={url('/curriculum/activities/fox-hunt/')}>Fox Hunt</a> — find a hidden transmitter, learn about antennas</li>
+      <li><a href={url('/curriculum/phone/ham-hf-practical-skills/')}>Ham HF Practical Skills</a> — get on HF and make a contact</li>
+    </ul>
+
+    <h3>License milestones</h3>
+    <p>
+      Many workshops require no license at all. Others expect a Technician or General ticket — the unit
+      page always states what is required.
+    </p>
+
+    <h3>Find a class</h3>
+    <p>
+      This site publishes materials for trainers. To attend a workshop, check with your local radio
+      club, library, or mutual aid group — or ask an Elmer you know if they plan to lead one.
+    </p>
+
+    <p style="margin-top: 2rem;">
+      <a class="btn btn-primary" href={url('/curriculum/')}>Browse curriculum</a>
+    </p>
+  </section>
 </PageLayout>

@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TopNav from '../components/TopNav.astro';
 import Footer from '../components/Footer.astro';
-import SiteLicense from '../components/SiteLicense.astro';
 
 interface Props {
   title?: string;
@@ -21,6 +20,5 @@ const { title, description, current } = Astro.props;
       <slot />
     </div>
   </main>
-  <SiteLicense accessibilityCommitment={current === 'home'} />
-  <Footer />
+  <Footer accessibilityCommitment={current === 'home'} />
 </BaseLayout>
