@@ -1,0 +1,66 @@
+/* Sit the tool on the site background. The cards themselves stay white. */
+.cardigen-root,
+.cardigen-root header {
+  background: transparent;
+}
+
+/* Match the site's 44px minimum for buttons. Cardigen's toolbar is 2.25rem. */
+.cardigen-root .format-button,
+.cardigen-root .font-button,
+.cardigen-root .duplex-button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.cardigen-root .app-header h1 {
+  font-family: var(--font-mono);
+}
+
+/* Phone width: keep the preview card inside the container. */
+@media (max-width: 44rem) {
+  .cardigen-root .controls,
+  .cardigen-root .toolbar,
+  .cardigen-root .editors,
+  .cardigen-root .editor-column,
+  .cardigen-root .print-panel,
+  .cardigen-root .print-actions {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .cardigen-root .editors {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .cardigen-root .editor-column,
+  .cardigen-root .card-editor {
+    width: min(100%, calc(2.25in * var(--preview-scale)));
+    max-width: 100%;
+  }
+}
+
+/* Cardigen hides its editor. This hides the site chrome so only the sheet prints. */
+@media print {
+  .skip-link,
+  .site-header,
+  main,
+  .site-footer,
+  .draft-notice {
+    display: none !important;
+  }
+
+  html.draft-notice-active {
+    overflow: visible !important;
+  }
+
+  body {
+    display: block !important;
+    background: #fff !important;
+    background-image: none !important;
+  }
+
+  #print-root {
+    display: block !important;
+  }
+}

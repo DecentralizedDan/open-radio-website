@@ -1,0 +1,632 @@
+:root {
+  color-scheme: light;
+  font-family: Helvetica, Arial, sans-serif;
+  --ink: #171717;
+  --muted: #5f6368;
+  --line: #171717;
+  --panel: #f5f5f5;
+  --focus: #155eef;
+  --danger: #a61b1b;
+  --preview-scale: 1.45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body.cardigen-standalone {
+  margin: 0;
+  background: #e8eaed;
+}
+
+.cardigen-root {
+  color: var(--ink);
+  background: #fff;
+  font-family: Helvetica, Arial, sans-serif;
+}
+
+body.cardigen-standalone .cardigen-root {
+  background: transparent;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.cardigen-root button,
+.cardigen-root input {
+  font: inherit;
+}
+
+.cardigen-root button {
+  color: inherit;
+}
+
+.cardigen-root h2 {
+  color: var(--ink);
+  opacity: 1;
+}
+
+body.cardigen-standalone .cardigen-root h1 {
+  color: var(--ink);
+  opacity: 1;
+  font-family: inherit;
+}
+
+.cardigen-root header {
+  position: static;
+  top: auto;
+  z-index: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #fff;
+}
+
+body.cardigen-standalone .cardigen-root header {
+  text-align: center;
+  background: transparent;
+}
+
+.app-shell {
+  width: min(100% - 2rem, 62rem);
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}
+
+.app-header h1 {
+  margin: 0;
+}
+
+body.cardigen-standalone .app-header h1 {
+  font-size: 2rem;
+}
+
+.app-header p {
+  max-width: 40rem;
+  margin: 0.6rem 0 0;
+  line-height: 1.5;
+}
+
+body.cardigen-standalone .app-header p {
+  margin-right: auto;
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.5rem 0 1.25rem;
+  padding: 0.75rem;
+  border: 1px solid #d5d7da;
+  border-radius: 0.4rem;
+  background: var(--panel);
+}
+
+body.cardigen-standalone .controls {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.format-button,
+.font-button,
+.duplex-button {
+  transition:
+    background 120ms ease,
+    border-color 120ms ease,
+    transform 120ms ease;
+}
+
+.format-button {
+  display: inline-grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #5c6066;
+  border-radius: 0.25rem;
+  background: #fff;
+  cursor: pointer;
+}
+
+.format-button:active,
+.font-button:active,
+.duplex-button:active {
+  transform: translateY(1px);
+}
+
+.format-button:hover {
+  background: #e9eef8;
+}
+
+.format-button:disabled,
+.format-button:disabled:hover {
+  color: #a8a8a8;
+  background: #f3f3f3;
+  border-color: #d5d7da;
+  cursor: not-allowed;
+}
+
+.cardigen-root .size-button {
+  font-weight: 400;
+  line-height: 1;
+}
+
+.cardigen-root .size-increase {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 1.7rem;
+  font-weight: 300;
+}
+
+.cardigen-root .size-decrease {
+  font-size: 0.62rem;
+}
+
+.cardigen-root .format-button[aria-pressed="true"],
+.cardigen-root .format-button[aria-pressed="true"]:hover,
+.cardigen-root .duplex-button[aria-pressed="true"],
+.cardigen-root .duplex-button[aria-pressed="true"]:hover {
+  color: #fff;
+  border-color: #155eef;
+  background: #155eef;
+}
+
+.format-button:focus-visible,
+.font-button:focus-visible,
+.restore-button:focus-visible,
+.primary-button:focus-visible,
+.secondary-button:focus-visible,
+.duplex-button:focus-visible,
+.card-editor:focus {
+  outline: 3px solid #171717;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 1.8rem;
+  margin: 0 0.2rem;
+  background: #c5c7ca;
+}
+
+.font-button {
+  height: 2.25rem;
+  padding: 0 0.7rem;
+  border: 1px solid #5c6066;
+  border-radius: 0.25rem;
+  background: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.font-button:hover,
+.duplex-button:hover {
+  background: #e9eef8;
+}
+
+.duplex-button {
+  height: 2.25rem;
+  padding: 0 0.85rem;
+  border: 1px solid #5c6066;
+  border-radius: 0.25rem;
+  background: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.align-icon {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.16rem;
+  width: 1.8rem;
+}
+
+.alignment-button .align-icon {
+  align-items: flex-start;
+}
+
+.alignment-center .align-icon {
+  align-items: center;
+}
+
+.alignment-right .align-icon {
+  align-items: flex-end;
+}
+
+.align-icon span {
+  display: block;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.align-long {
+  width: 90%;
+}
+
+.align-medium {
+  width: 65.625%;
+}
+
+.align-short {
+  width: 31.25%;
+}
+
+.duplex-control {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.duplex-control input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+}
+
+.editors {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  justify-content: center;
+  gap: 2rem;
+}
+
+.editor-column {
+  width: calc(2.25in * var(--preview-scale));
+  transition: opacity 160ms ease;
+}
+
+.editor-column.is-disabled {
+  opacity: 0.5;
+}
+
+.card-editor {
+  width: calc(2.25in * var(--preview-scale));
+  height: calc(3.7in * var(--preview-scale));
+  overflow: hidden;
+  padding: calc(0.09in * var(--preview-scale));
+  border: 1pt solid var(--card-text, var(--line));
+  color: var(--card-text, #000000);
+  background: var(--card-background, #ffffff);
+  font-family: var(--font, Helvetica, Arial, sans-serif);
+  font-size: calc(10pt * var(--preview-scale));
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.card-editor:focus {
+  outline-offset: 3px;
+}
+
+body.cardigen-standalone .card-editor {
+  border-radius: 2px;
+  box-shadow:
+    0 1px 2px rgba(23, 23, 23, 0.06),
+    0 12px 28px rgba(23, 23, 23, 0.12);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+body.cardigen-standalone .card-editor:focus {
+  transform: translateY(-4px);
+  box-shadow:
+    0 2px 4px rgba(23, 23, 23, 0.06),
+    0 18px 36px rgba(23, 23, 23, 0.18);
+}
+
+.card-editor[contenteditable="false"] {
+  cursor: not-allowed;
+}
+
+.card-editor *,
+.print-content * {
+  color: inherit !important;
+  background: transparent !important;
+}
+
+.card-editor [style*="--size"],
+.print-content [style*="--size"] {
+  font-size: calc(var(--size) * 10pt * var(--preview-scale));
+}
+
+.card-editor > :first-child,
+.print-content > :first-child {
+  margin-top: 0;
+}
+
+.card-editor > :last-child,
+.print-content > :last-child {
+  margin-bottom: 0;
+}
+
+.overflow-warning {
+  min-height: 2.6rem;
+  margin: 0.6rem 0 0;
+  color: var(--danger);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.overflow-warning[hidden] {
+  display: none;
+}
+
+.restore-button,
+.primary-button {
+  min-height: 2.6rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid #8e9297;
+  border-radius: 0.3rem;
+  background: #fff;
+  cursor: pointer;
+}
+
+.restore-button {
+  display: block;
+  margin: 0.6rem auto 0;
+}
+
+.restore-button:disabled {
+  cursor: not-allowed;
+}
+
+.cardigen-root .primary-button {
+  border-color: #111;
+  color: #fff;
+  background: #111;
+  font-weight: 700;
+}
+
+.restore-button:hover:not(:disabled) {
+  background: #eeeeee;
+}
+
+body.cardigen-standalone .restore-button {
+  min-height: 0;
+  padding: 0.35rem 0.2rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+body.cardigen-standalone .restore-button:hover:not(:disabled) {
+  background: transparent;
+  color: var(--ink);
+}
+
+body.cardigen-standalone .restore-button:disabled {
+  color: #9aa0a6;
+  text-decoration: none;
+}
+
+.primary-button:hover {
+  background: #333;
+}
+
+.print-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.55rem;
+  width: max-content;
+  max-width: 100%;
+}
+
+.print-actions .primary-button,
+.print-actions .secondary-button {
+  width: 100%;
+}
+
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.6rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid #111;
+  border-radius: 0.3rem;
+  background: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.secondary-button[hidden] {
+  display: none;
+}
+
+.secondary-button:hover {
+  background: #f3f3f3;
+}
+
+.share-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.print-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 46rem;
+  margin: 0.75rem auto 0;
+  padding: 1.2rem;
+  border: 1px solid #d5d7da;
+  border-radius: 0.4rem;
+  text-align: center;
+}
+
+body.cardigen-standalone .print-panel {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.print-panel h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.print-panel p,
+.print-notes {
+  max-width: 36rem;
+  margin: 0.75rem 0 0;
+  line-height: 1.45;
+}
+
+body.cardigen-standalone .print-notes {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.card-export-stage {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  display: flex;
+  flex-direction: column;
+  gap: calc(0.28in * var(--preview-scale));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cardigen-credit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 2rem;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  opacity: 1;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.cardigen-mark {
+  display: block;
+  height: 1rem;
+  width: auto;
+}
+
+.cardigen-credit a {
+  color: var(--focus);
+}
+
+#print-root {
+  display: none;
+}
+
+@media (max-width: 56rem) {
+  :root {
+    --preview-scale: 1.2;
+  }
+}
+
+@media (max-width: 44rem) {
+  .editors {
+    grid-template-columns: max-content;
+  }
+}
+
+@page {
+  size: Letter landscape;
+  margin: 0;
+}
+
+@media print {
+  :root {
+    --preview-scale: 1;
+  }
+
+  body {
+    max-width: none !important;
+    margin: 0;
+    padding: 0 !important;
+    background: #fff;
+  }
+
+  header,
+  .cardigen-root,
+  body > footer {
+    display: none !important;
+  }
+
+  #print-root {
+    display: block;
+  }
+
+  .print-page {
+    display: grid;
+    width: 11in;
+    height: 8.5in;
+    grid-template-columns: repeat(4, 2.25in);
+    grid-template-rows: repeat(2, 3.7in);
+    align-content: center;
+    justify-content: center;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .print-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .print-card {
+    width: 2.25in;
+    height: 3.7in;
+    overflow: hidden;
+    padding: 0.09in;
+    border-top: 1pt solid var(--card-text, var(--line));
+    border-left: 1pt solid var(--card-text, var(--line));
+    color: var(--card-text, #000000);
+    background: var(--card-background, #ffffff);
+    font-family: var(--font, Helvetica, Arial, sans-serif);
+    font-size: 10pt;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .print-card:nth-child(4n) {
+    border-right: 1pt solid var(--card-text, var(--line));
+  }
+
+  .print-card:nth-child(n + 5) {
+    border-bottom: 1pt solid var(--card-text, var(--line));
+  }
+
+  .print-content {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+}

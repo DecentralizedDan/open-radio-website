@@ -54,6 +54,14 @@ const showMaterials =
     <h2>Overview</h2>
     <p>{unit.description}</p>
     {
+      unit.slug === 'pace-planning' && (
+        <p>
+          <a href={url('/pace-card/')}>Make PACE cards</a> to fill in a plan and print eight
+          identical cards you can cut and laminate.
+        </p>
+      )
+    }
+    {
       unit.overview ? (
         <>
           <p>
@@ -150,6 +158,17 @@ const showMaterials =
               )
             }
           </div>
+          {
+            unit.slug === 'pace-planning' && (
+              <div class="material-card">
+                <h3>PACE cards</h3>
+                <p>Fill in a plan and print eight identical cards to cut and laminate.</p>
+                <div class="download-actions">
+                  <a class="btn btn-secondary" href={url('/pace-card/')}>Make PACE cards</a>
+                </div>
+              </div>
+            )
+          }
         </div>
       ) : (
         <p>Slides, handout, and trainer guide will be available here when this unit is published.</p>

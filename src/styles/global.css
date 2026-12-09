@@ -1000,6 +1000,10 @@ a.card {
   .materials-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+
+  .materials-grid:has(> .material-card:nth-child(4)) {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .material-card {

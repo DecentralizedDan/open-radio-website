@@ -1,0 +1,273 @@
+---
+import '../../vendor/cardigen/styles.css';
+import '../../styles/pace-card.css';
+import PageLayout from '../../layouts/PageLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ExternalLink from '../../components/ExternalLink.astro';
+import { site } from '../../data/curriculum';
+import { url } from '../../lib/paths';
+
+const pageTitle = 'Make PACE cards';
+const documentTitle = `${pageTitle} — ${site.name}`;
+
+const cardigenConfig = {
+  pageTitle,
+  documentTitle,
+  textColor: '#000000',
+  backgroundColor: '#ffffff',
+  sideDefaults: [
+    `
+      <div style="text-align: center;"><strong style="--size: 1.2">PACE Plan</strong></div>
+      <div><br></div>
+      <div><strong>Primary:</strong></div>
+      <div><br></div>
+      <div><br></div>
+      <div><strong><em>Escalate When:</em></strong></div>
+      <div><br></div>
+      <div><br></div>
+      <div><br></div>
+      <div><strong>Alternate:</strong></div>
+      <div><br></div>
+      <div><br></div>
+      <div><br></div>
+      <div><strong><em>Escalate When:</em></strong></div>
+      <div><br></div>
+      <div><br></div>
+      <div><br></div>
+      <div><br></div>
+      <div><br></div>
+    `,
+    `
+      <div><strong>Contingency:</strong></div>
+      <div><br></div>
+      <div><br></div>
+      <div><br></div>
+      <div><strong><em>Escalate When:</em></strong></div>
+      <div><br></div>
+      <div><br></div>
+      <div><br></div>
+      <div><strong>Emergency:</strong></div>
+      <div><br></div>
+      <div><br></div>
+      <div><br></div>
+      <div><strong>Notes:</strong></div>
+      <div><br></div>
+      <div><br></div>
+      <div><br></div>
+      <div><br></div>
+      <div><br></div>
+      <div><br></div>
+    `,
+  ],
+};
+---
+
+<PageLayout
+  title={pageTitle}
+  description="Fill in a PACE plan and print eight identical cards to cut and laminate."
+>
+  <Breadcrumbs
+    items={[
+      { label: 'Home', href: '/' },
+      { label: 'Cheat sheets', href: '/reference/cheat-sheets/' },
+      { label: pageTitle },
+    ]}
+  />
+
+  <div class="cardigen-root">
+    <header class="app-header">
+      <h1 id="page-title">{pageTitle}</h1>
+      <p>
+        Edit the text below to make eight identical PACE cards. You can distribute these to your family members, housemates and neighbors so you can communicate in case of disaster. Once you're done, print from your
+        browser, cut out the cards and laminate them — or save to PDF.
+      </p>
+      <p>
+        You can edit these cards on a phone. Print or save as PDF from a laptop or desktop. For more information, check out this <a href={url('/downloads/workshops/pace-planning/handouts/pace-planning-handout.pdf')}>PACE planning handout</a>.
+      </p>
+      <p>What you type stays in this browser tab. It is not saved or sent anywhere.</p>
+    </header>
+
+    <section class="controls" aria-label="Card formatting and print options">
+      <div class="toolbar" role="toolbar" aria-label="Text formatting">
+        <div class="toolbar-group">
+          <button type="button" class="format-button" data-command="bold" aria-label="Bold">
+            <strong>B</strong>
+          </button>
+          <button type="button" class="format-button" data-command="italic" aria-label="Italic">
+            <em>I</em>
+          </button>
+          <button type="button" class="format-button" data-command="underline" aria-label="Underline">
+            <u>U</u>
+          </button>
+          <button
+            type="button"
+            class="format-button size-button size-decrease"
+            data-size="-0.1"
+            aria-label="Decrease font size"
+            title="Decrease font size"
+          >
+            A
+          </button>
+          <button
+            type="button"
+            class="format-button size-button size-increase"
+            data-size="0.1"
+            aria-label="Increase font size"
+            title="Increase font size"
+          >
+            A
+          </button>
+        </div>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <div class="toolbar-group">
+          <button
+            type="button"
+            id="font-button"
+            class="font-button"
+            style="font-family: Helvetica, Arial, sans-serif"
+            aria-label="Font: Helvetica"
+          >
+            Helvetica
+          </button>
+        </div>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <div class="toolbar-group">
+          <button
+            type="button"
+            class="format-button alignment-button"
+            data-command="justifyLeft"
+            aria-label="Align paragraph left"
+            title="Align paragraph left"
+          >
+            <span class="align-icon" aria-hidden="true">
+              <span class="align-long"></span>
+              <span class="align-short"></span>
+              <span class="align-long"></span>
+              <span class="align-medium"></span>
+              <span class="align-short"></span>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="format-button alignment-button alignment-center"
+            data-command="justifyCenter"
+            aria-label="Center paragraph"
+            title="Center paragraph"
+          >
+            <span class="align-icon" aria-hidden="true">
+              <span class="align-long"></span>
+              <span class="align-short"></span>
+              <span class="align-long"></span>
+              <span class="align-medium"></span>
+              <span class="align-short"></span>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="format-button alignment-button alignment-right"
+            data-command="justifyRight"
+            aria-label="Align paragraph right"
+            title="Align paragraph right"
+          >
+            <span class="align-icon" aria-hidden="true">
+              <span class="align-long"></span>
+              <span class="align-short"></span>
+              <span class="align-long"></span>
+              <span class="align-medium"></span>
+              <span class="align-short"></span>
+            </span>
+          </button>
+        </div>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <button type="button" id="double-sided" class="duplex-button" aria-pressed="true">
+          Double sided
+        </button>
+      </div>
+    </section>
+
+    <section class="editors" aria-label="Card sides">
+      <div class="editor-column">
+        <div
+          id="side-1"
+          class="card-editor"
+          contenteditable="true"
+          role="textbox"
+          aria-multiline="true"
+          aria-label="First card side"
+          spellcheck="true"
+        >
+        </div>
+        <button type="button" class="restore-button" data-side="1">Restore default text</button>
+        <p id="side-1-warning" class="overflow-warning" role="status" hidden>
+          This side has more text than the printed card can hold. Extra text will be clipped.
+        </p>
+      </div>
+
+      <div id="side-2-column" class="editor-column">
+        <div
+          id="side-2"
+          class="card-editor"
+          contenteditable="true"
+          role="textbox"
+          aria-multiline="true"
+          aria-label="Second card side"
+          spellcheck="true"
+        >
+        </div>
+        <button type="button" class="restore-button" data-side="2">Restore default text</button>
+        <p id="side-2-warning" class="overflow-warning" role="status" hidden>
+          This side has more text than the printed card can hold. Extra text will be clipped.
+        </p>
+      </div>
+    </section>
+
+    <section class="print-panel" aria-label="Print, share, or save">
+      <div class="print-actions">
+        <button id="print-button" type="button" class="primary-button">Print or save as PDF</button>
+        <button id="share-button" type="button" class="secondary-button" hidden>
+          <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 15V4M8 7l4-4 4 4M6 13v6a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-6"
+            >
+            </path>
+          </svg>
+          Share
+        </button>
+        <button id="download-button" type="button" class="secondary-button">Save PNG</button>
+      </div>
+      <p class="print-notes">
+        In Chromium’s print dialog, use Letter paper, landscape orientation, 100% scale, no
+        margins, and no headers or footers. For two-sided printing, flip on the short edge. To
+        download a PDF, choose <strong>Save as PDF</strong> as the printer.
+      </p>
+    </section>
+
+    <footer class="cardigen-credit">
+      <svg class="cardigen-mark" viewBox="0 0 11 8.5" fill="none" aria-hidden="true">
+        <rect width="11" height="8.5" fill="#fff"></rect>
+        <g stroke="#171717" stroke-width="1.25" vector-effect="non-scaling-stroke">
+          <rect x="0.08" y="0.08" width="10.84" height="8.34"></rect>
+          <rect x="1" y="0.55" width="9" height="7.4"></rect>
+          <path d="M3.25 0.55V7.95 M5.5 0.55V7.95 M7.75 0.55V7.95 M1 4.25H10"></path>
+        </g>
+      </svg>
+      <span>
+        Made with <ExternalLink href="https://github.com/DecentralizedDan/cardigen">Cardigen</ExternalLink>
+      </span>
+    </footer>
+  </div>
+
+  <script is:inline define:vars={{ cardigenConfig }}>
+    window.CARDIGEN_CONFIG = cardigenConfig;
+  </script>
+  <script>
+    import '../../vendor/cardigen/cardigen.js';
+  </script>
+
+  <div slot="print" id="print-root" aria-hidden="true"></div>
+</PageLayout>

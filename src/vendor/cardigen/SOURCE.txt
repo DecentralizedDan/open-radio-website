@@ -1,0 +1,5 @@
+Vendored from https://github.com/DecentralizedDan/cardigen at commit fa730ac.
+
+cardigen.js and styles.css are unchanged copies of that commit.
+LICENSE is the MIT license from that commit.
+The Free Ham Radio Curriculum page config lives in src/pages/pace-card/index.astro.
