@@ -324,6 +324,39 @@ main {
   padding-block: 2rem 3rem;
 }
 
+.author-bio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.author-bio img {
+  width: calc(100% + 2rem);
+  max-width: none;
+  height: auto;
+  margin-inline: -1rem;
+}
+
+@media (min-width: 48rem) {
+  .author-bio {
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+
+  .author-bio img {
+    flex: 0 0 12.5rem;
+    width: 12.5rem;
+    max-width: 100%;
+    margin-inline: 0;
+  }
+
+  .author-bio > div {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
+
 .site-footer {
   background: var(--color-bg);
   color: var(--color-text);
