@@ -117,7 +117,6 @@ No radio knowledge is needed or expected. Total beginners are welcome to this wo
     description:
       'How Ham radio can help you and your community during a disaster.',
     duration: '90 min',
-    featured: true,
     ready: false,
     cheatSheets: [],
     overview: {
@@ -161,6 +160,7 @@ No radio knowledge or equipment is needed or expected. Total beginners are welco
     description:
       'A general introduction, including VHF, UHF, and HF, and the licensing process.',
     duration: '60–90 min',
+    featured: true,
   },
   {
     slug: 'ham-ht-practical-skills',
@@ -217,7 +217,6 @@ export const digitalTrack: Unit[] = [
     description:
       'Introduction to Ham digital modes: FT8, Winlink, APRS, packet BBS, and more.',
     duration: '60–90 min',
-    featured: true,
   },
   {
     slug: 'digital-radio-practical-skills',

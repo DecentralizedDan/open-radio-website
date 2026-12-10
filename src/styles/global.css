@@ -638,6 +638,12 @@ main {
   }
 }
 
+@media (min-width: 960px) {
+  .path-columns {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
 .path-track h3 {
   color: var(--color-accent);
   font-family: var(--font-mono);
@@ -668,6 +674,12 @@ main {
   color: var(--color-accent);
   font-size: 0.8rem;
   opacity: 0.7;
+}
+
+.path-steps-bullets li::before {
+  content: '•';
+  font-size: 1rem;
+  line-height: 1;
 }
 
 .path-steps a {

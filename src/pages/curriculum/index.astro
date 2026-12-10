@@ -12,6 +12,7 @@ import {
 import { url } from '../../lib/paths';
 
 const sortedAll = [...allUnits].sort((a, b) => a.title.localeCompare(b.title));
+const sortedActivities = [...activities].sort((a, b) => a.title.localeCompare(b.title));
 ---
 
 <PageLayout
@@ -44,7 +45,7 @@ const sortedAll = [...allUnits].sort((a, b) => a.title.localeCompare(b.title));
   <section id="activities" class="unit-section">
     <h2>Activities</h2>
     <p>Standalone events — no required order. <a href={url('/curriculum/activities/')}>View activities →</a></p>
-    <UnitList units={activities} />
+    <UnitList units={sortedActivities} />
   </section>
 
   <section id="all" class="unit-section">

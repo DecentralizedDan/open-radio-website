@@ -1,5 +1,7 @@
 ---
-import { phoneTrack, digitalTrack, unitPath } from '../data/curriculum';
+import { activities, phoneTrack, digitalTrack, unitPath } from '../data/curriculum';
+
+const activitiesAlphabetical = [...activities].sort((a, b) => a.title.localeCompare(b.title));
 ---
 
 <div class="path-diagram" aria-label="Learning paths from beginner to HF">
@@ -25,6 +27,16 @@ import { phoneTrack, digitalTrack, unitPath } from '../data/curriculum';
           </li>
         ))}
       </ol>
+    </div>
+    <div class="path-track">
+      <h3>Activities</h3>
+      <ul class="path-steps path-steps-bullets">
+        {activitiesAlphabetical.map((unit) => (
+          <li>
+            <a href={unitPath(unit)}>{unit.title}</a>
+          </li>
+        ))}
+      </ul>
     </div>
   </div>
 </div>
